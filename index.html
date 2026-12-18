@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className+=' js';</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aayu Clinic — general medicine in Bhopal</title>
 <meta name="description" content="Aayu Clinic, Arera Colony, Bhopal. Fifteen-minute appointments, same doctor every visit, reports on WhatsApp. Call 75830 83647.">
@@ -16,7 +17,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.lock{overflow:hidden;height:100vh}
+html.js body.lock{overflow:hidden;height:100vh}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .site{opacity:1;transform-origin:50% 45%;transition:transform 1.2s cubic-bezier(.22,.8,.2,1),opacity .8s ease}
@@ -30,7 +31,7 @@ body.zoomed .site{transform:scale(1.04)}
 .nav .status i{width:6px;height:6px;border-radius:50%;background:var(--sage);display:block}
 .nav .call{background:var(--ink);color:#F6F3EC;padding:10px 18px;border-radius:999px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
 section{padding:clamp(54px,8vw,112px) var(--pad)}
-.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
+.eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px}
 .eyebrow:after{content:"";height:1px;flex:1;background:var(--line)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(40px,7.4vw,86px);line-height:1.02}
@@ -38,7 +39,7 @@ h2{font-size:clamp(28px,4.6vw,52px);line-height:1.06}
 p{line-height:1.62;color:#3D4C46;margin:0}
 .hero{min-height:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,66px);align-items:center;padding-top:clamp(104px,13vw,152px)}
 .hero .sub{max-width:44ch;margin:22px 0 28px;font-size:clamp(14px,1.3vw,16.5px)}
-.hero h1 em{font-style:italic;color:var(--sage)}
+.hero h1 em{font-style:normal;color:#F6F3EC;background:var(--sage);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#F6F3EC;padding:15px 26px;border-radius:999px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
 .btn.ghost{background:none;color:var(--ink);border:1px solid rgba(20,52,43,.28)}
 .heroimg{position:relative}
@@ -88,9 +89,9 @@ footer{padding:24px var(--pad) 38px;display:flex;justify-content:space-between;g
   .nav .status{display:none}
 }
 /* intro */
-#intro{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-#intro .mark{width:clamp(54px,8vw,74px);height:auto;color:var(--green);opacity:0;transform:scale(.94);animation:mk .65s cubic-bezier(.2,.7,.2,1) .1s forwards}
-#intro .lbl{text-align:center;font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);color:var(--ink);opacity:0;animation:fade .65s ease .4s forwards}
+#intro{display:none}html.js #intro{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .4s ease}
+#intro .mark{width:clamp(54px,8vw,74px);height:auto;color:var(--green);opacity:0;transform:scale(.94);animation:mk .4s cubic-bezier(.2,.7,.2,1) 0s forwards}
+#intro .lbl{text-align:center;font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);color:var(--ink);opacity:0;animation:fade .42s ease .12s forwards}
 #intro .lbl small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 @keyframes mk{to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
@@ -101,15 +102,26 @@ footer{padding:24px var(--pad) 38px;display:flex;justify-content:space-between;g
 /* brand lockup: wordmark */
 .wm{display:block;height:26px;width:auto;flex:0 0 auto}
 .brand .wm{height:28px}
-#intro .word .wm,#intro .wm{height:46px;margin:0 0 6px;opacity:0;animation:fade .6s ease .15s forwards}
+#intro .word .wm,#intro .wm{height:46px;margin:0 0 6px;opacity:0;animation:fade .34s ease .04s forwards}
 .foot-brand .wm{height:15px;opacity:.85}
+
+/* contact actions */
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.acts a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+
+/* audit pass: anchors, tap targets, label tracking */
+html{scroll-padding-top:84px}
+html.js #intro.gone{display:none}
+section[id],header[id],div[id]{scroll-margin-top:84px}
+.brand,.nav .call,.btn{min-height:44px;display:inline-flex;align-items:center}
+.eyebrow,.lbl,.n,.acts a,.item-crumb{letter-spacing:.08em}
 </style>
 </head>
 <body class="lock">
 
 <div id="intro">
   <svg class="wm" aria-hidden="true" viewBox="-4 -102.0 368.3 146.0" fill="currentColor"><g transform="scale(1,-1)"><path d="M41.69184290030211 -1.2084592145015105Q30.66465256797583 -1.2084592145015105 22.432024169184288 4.003021148036253Q14.199395770392748 9.214501510574017 9.667673716012084 18.126888217522655Q5.135951661631419 27.039274924471297 5.135951661631419 37.764350453172206Q5.135951661631419 48.6404833836858 9.667673716012084 57.477341389728096Q14.199395770392748 66.31419939577039 22.432024169184288 71.52567975830814Q30.66465256797583 76.73716012084591 41.69184290030211 76.73716012084591Q51.057401812688816 76.73716012084591 57.77945619335347 73.1117824773414Q64.50151057401813 69.48640483383686 68.7311178247734 63.29305135951661V75.52870090634441H80.06042296072508V0.0H68.7311178247734V12.084592145015105Q64.50151057401813 6.042296072507552 57.77945619335347 2.416918429003021Q51.057401812688816 -1.2084592145015105 41.69184290030211 -1.2084592145015105ZM43.202416918429 9.06344410876133Q51.661631419939575 9.06344410876133 57.477341389728096 12.990936555891238Q63.29305135951661 16.918429003021146 66.31419939577039 23.48942598187311Q69.33534743202416 30.060422960725074 69.33534743202416 37.764350453172206Q69.33534743202416 45.61933534743202 66.31419939577039 52.11480362537764Q63.29305135951661 58.61027190332326 57.477341389728096 62.53776435045317Q51.661631419939575 66.46525679758308 43.202416918429 66.46525679758308Q34.894259818731115 66.46525679758308 28.85196374622356 62.53776435045317Q22.80966767371601 58.61027190332326 19.637462235649544 52.11480362537764Q16.46525679758308 45.61933534743202 16.46525679758308 37.764350453172206Q16.46525679758308 30.060422960725074 19.637462235649544 23.48942598187311Q22.80966767371601 16.918429003021146 28.85196374622356 12.990936555891238Q34.894259818731115 9.06344410876133 43.202416918429 9.06344410876133Z M136.57099697885195 -1.2084592145015105Q125.54380664652567 -1.2084592145015105 117.31117824773413 4.003021148036253Q109.0785498489426 9.214501510574017 104.54682779456193 18.126888217522655Q100.01510574018127 27.039274924471297 100.01510574018127 37.764350453172206Q100.01510574018127 48.6404833836858 104.54682779456193 57.477341389728096Q109.0785498489426 66.31419939577039 117.31117824773413 71.52567975830814Q125.54380664652567 76.73716012084591 136.57099697885195 76.73716012084591Q145.93655589123867 76.73716012084591 152.65861027190334 73.1117824773414Q159.380664652568 69.48640483383686 163.61027190332325 63.29305135951661V75.52870090634441H174.93957703927492V0.0H163.61027190332325V12.084592145015105Q159.380664652568 6.042296072507552 152.65861027190334 2.416918429003021Q145.93655589123867 -1.2084592145015105 136.57099697885195 -1.2084592145015105ZM138.08157099697885 9.06344410876133Q146.5407854984894 9.06344410876133 152.35649546827793 12.990936555891238Q158.17220543806644 16.918429003021146 161.19335347432022 23.48942598187311Q164.214501510574 30.060422960725074 164.214501510574 37.764350453172206Q164.214501510574 45.61933534743202 161.19335347432022 52.11480362537764Q158.17220543806644 58.61027190332326 152.35649546827793 62.53776435045317Q146.5407854984894 66.46525679758308 138.08157099697885 66.46525679758308Q129.77341389728096 66.46525679758308 123.7311178247734 62.53776435045317Q117.68882175226585 58.61027190332326 114.51661631419938 52.11480362537764Q111.34441087613293 45.61933534743202 111.34441087613293 37.764350453172206Q111.34441087613293 30.060422960725074 114.51661631419938 23.48942598187311Q117.68882175226585 16.918429003021146 123.7311178247734 12.990936555891238Q129.77341389728096 9.06344410876133 138.08157099697885 9.06344410876133Z M207.43202416918427 -29.909365558912384 221.17824773413895 1.0574018126888216 190.36253776435044 75.52870090634441H202.90030211480362L227.2205438066465 13.595166163141993L251.9939577039275 75.52870090634441H264.38066465256793L219.66767371601208 -29.909365558912384Z M309.10876132930514 -1.2084592145015105Q301.404833836858 -1.2084592145015105 294.4561933534743 2.4924471299093653Q287.50755287009065 6.193353474320241 283.202416918429 13.519637462235648Q278.89728096676737 20.845921450151057 278.89728096676737 31.570996978851962V75.52870090634441H290.22658610271907V31.873111782477338Q290.22658610271907 21.6012084592145 296.19335347432025 15.332326283987914Q302.1601208459215 9.06344410876133 311.3746223564955 9.06344410876133Q317.7190332326284 9.06344410876133 322.8549848942598 12.009063444108762Q327.99093655589127 14.954682779456192 331.0876132930514 20.090634441087612Q334.1842900302115 25.226586102719033 334.1842900302115 32.02416918429003V75.52870090634441H345.51359516616316V0.0H334.1842900302115V11.782477341389727Q330.1057401812689 6.3444108761329305 324.21450151057405 2.56797583081571Q318.3232628398792 -1.2084592145015105 309.10876132930514 -1.2084592145015105Z M0.00 -40.00h180.17v1.90h-180.17z M180.2 -40.0 L186.7 -29.0 L193.2 -40.0 Z M193.17 -40.00h122.51v1.90h-122.51z M320.18 -41.30h4.80v4.80h-4.80z" fill-rule="evenodd"/></g></svg>
-  <div class="lbl"><small>General medicine · Bhopal</small></div>
+  <div class="lbl"></div>
 </div>
 </div>
 
@@ -200,6 +212,7 @@ footer{padding:24px var(--pad) 38px;display:flex;justify-content:space-between;g
         <h2 style="margin:16px 0 14px">Come in, or<br>call first.</h2>
         <p>Appointments by phone, walk-ins until 7pm. Bring any old prescriptions or reports if you have them.</p>
         <a class="btn" href="tel:+917583083647" style="margin-top:22px">Call 75830 83647</a>
+        <div class="acts"><a href="https://wa.me/917583083647" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&query=Aayu%20Clinic%2C%20Arera%20Colony%2C%20Bhopal" target="_blank" rel="noopener">Directions</a></div>
       </div>
       <div class="rows">
         <div><span>Monday — Saturday</span><b>9:30 — 14:00, 17:00 — 20:30</b></div>
@@ -225,12 +238,12 @@ footer{padding:24px var(--pad) 38px;display:flex;justify-content:space-between;g
   var k=reduce?.4:1;
   function at(ms,fn){ setTimeout(fn, ms*k); }
   document.body.classList.add('zoomed');
-  at(1150, function(){ document.body.classList.add('open'); document.body.classList.remove('zoomed'); });
-  at(1250, function(){
-    intro.style.transition='opacity .55s ease'; intro.style.opacity='0';
+  at(430, function(){ document.body.classList.add('open'); document.body.classList.remove('zoomed'); });
+  at(470, function(){
+    intro.style.transition='opacity .4s ease'; intro.style.opacity='0';
     document.body.classList.remove('lock');
   });
-  at(1850, function(){ intro.classList.add('gone'); });
+  at(1000, function(){ intro.classList.add('gone'); });
 })();
 </script>
 </body>
